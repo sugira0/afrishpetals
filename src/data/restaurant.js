@@ -15,7 +15,7 @@ export const restaurant = {
 
   // ── Supplied by the restaurant ──
   /** Full menu + online ordering (Doresto). Used by the "View full menu" buttons. */
-  menuUrl: 'https://www.doresto.com/restaurant/afrish-petals',
+  menuUrl: 'https://afrish-petals.resto.rw/menu',
   phone: '+250 786 948 980',
   whatsapp: '250786948980', // digits only, international format, no "+" (used for wa.me links)
   email: 'afrishpetals@gmail.com',
