@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { m, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, X } from 'lucide-react'
+import { ArrowUpRight, Sparkles, X } from 'lucide-react'
 import { restaurant } from '../../data/restaurant.js'
+import { newYear } from '../../data/promo.js'
 import './menupopup.css'
 
 /**
- * "View full menu" pop-up button → the restaurant's Doresto menu (data/restaurant.js → menuUrl).
+ * Floating pop-up button, bottom-right. Normally "View full menu" → the
+ * restaurant's Doresto menu (data/restaurant.js → menuUrl). During the New Year
+ * season (data/promo.js → newYear.enabled) it becomes a "Book for New Year Eve"
+ * link to the booking page instead.
  *
  *   firstDelayMs  how long after the page is ready before it pops up      (2 seconds)
  *   repeatMs      then it gives a soft "pop" every this many ms            (2 seconds; null = never repeat)
@@ -15,8 +19,10 @@ import './menupopup.css'
  * closes it (remembered for the session), never runs for people who prefer reduced motion, and the
  * button is not shown on the booking pages, where it could sit on top of the form controls.
  */
-const POPUP = { firstDelayMs: 2000, repeatMs: 2000 }
-const CLOSED_KEY = 'afrish-petals:menu-popup-closed'
+const POPUP = { firstDelayMs: 1500, repeatMs: 2600 }
+// Bumped to -ny so the festive button appears fresh even for visitors who
+// dismissed the old "View full menu" popup earlier in the same session.
+const CLOSED_KEY = 'afrish-petals:menu-popup-closed-ny'
 
 export default function MenuPopup() {
   const reduce = useReducedMotion()
@@ -92,16 +98,27 @@ export default function MenuPopup() {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <a
-        className={`mp__link ${popping ? 'is-popping' : ''}`}
-        href={restaurant.menuUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <span>View full menu</span>
-        <ArrowUpRight strokeWidth={1.8} aria-hidden="true" />
-        <span className="sr-only"> (opens in a new tab)</span>
-      </a>
+      {newYear.enabled ? (
+        <Link
+          className={`mp__link mp__link--festive ${popping ? 'is-popping' : ''}`}
+          to={newYear.cta.to}
+          onClick={close}
+        >
+          <Sparkles size={17} strokeWidth={1.8} aria-hidden="true" />
+          <span>{newYear.cta.label}</span>
+        </Link>
+      ) : (
+        <a
+          className={`mp__link ${popping ? 'is-popping' : ''}`}
+          href={restaurant.menuUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>View full menu</span>
+          <ArrowUpRight strokeWidth={1.8} aria-hidden="true" />
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      )}
       <button type="button" className="mp__close" onClick={close} aria-label="Dismiss the menu button">
         <X strokeWidth={1.8} aria-hidden="true" />
       </button>

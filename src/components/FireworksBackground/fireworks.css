@@ -1,0 +1,16 @@
+.fx-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 90; /* under the grain (95) and navbar (200), over page content */
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.72;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-bg {
+    display: none;
+  }
+}

@@ -4,9 +4,10 @@ import { useGsap } from '../../hooks/useGsap.js'
 import { buildHeroIntro, buildHeroScroll, createHeroCycler } from '../../animations/heroAnimations.js'
 import { heroDishes } from '../../data/hero.js'
 import { restaurant } from '../../data/restaurant.js'
+import { newYear } from '../../data/promo.js'
 import { SHOW_NOTES } from '../../data/launch.js'
 import { Img } from '../ui/Img.jsx'
-import { Leaf, PetalMark, BotanicalTexture } from '../ui/Botanicals.jsx'
+import { PetalMark, BotanicalTexture } from '../ui/Botanicals.jsx'
 import { Logo } from '../ui/Logo.jsx'
 import { Button } from '../ui/Button.jsx'
 import './hero.css'
@@ -14,11 +15,15 @@ import './hero.css'
 /** One letter per masked cell so letters can rise individually. Decorative — the <h1> carries the name. */
 const Word = ({ text, className }) => (
   <span className={`hero__word ${className}`} aria-hidden="true">
-    {[...text].map((c, i) => (
-      <span className="ch-wrap" key={i}>
-        <span className="ch">{c}</span>
-      </span>
-    ))}
+    {[...text].map((c, i) =>
+      c === ' ' ? (
+        <span className="ch-wrap ch-wrap--space" key={i} />
+      ) : (
+        <span className="ch-wrap" key={i}>
+          <span className="ch">{c}</span>
+        </span>
+      ),
+    )}
   </span>
 )
 
@@ -29,6 +34,13 @@ export default function Hero({ ready }) {
   const intro = useRef(null)
   const cycler = useRef(null)
   const badgeId = useId().replace(/:/g, '')
+
+  // During the New Year season the giant wordmark reads "HAPPY NEW / YEAR 2027"
+  // instead of "AFRISH PETALS" (data/promo.js). It returns on its own after.
+  const festive = newYear.enabled
+  const wordA = festive ? newYear.hero.a : 'AFRISH'
+  const wordB = festive ? newYear.hero.b : 'PETALS'
+  const titleLabel = festive ? newYear.hero.aria : restaurant.name
 
   useGsap(root, ({ desktop }) => {
     const el = root.current
@@ -51,7 +63,7 @@ export default function Hero({ ready }) {
   }, [ready])
 
   return (
-    <section id="home" ref={root} className="hero" aria-label="Afrish Petals — welcome">
+    <section id="home" ref={root} className={`hero ${festive ? 'hero--festive' : ''}`} aria-label="Afrish Petals — welcome">
       {/* ── Atmosphere ── */}
       <div className="hero__bg" data-hero="bg" aria-hidden="true">
         <video
@@ -74,21 +86,10 @@ export default function Hero({ ready }) {
       </div>
 
       <div className="hero__stage">
-        {/* ── Back botanicals ── */}
-        <div className="hero__leaf hero__leaf--a" aria-hidden="true">
-          <div className="hero__leaf-in"><div className="hero__leaf-sway"><Leaf variant="blade" /></div></div>
-        </div>
-        <div className="hero__leaf hero__leaf--b" aria-hidden="true">
-          <div className="hero__leaf-in"><div className="hero__leaf-sway"><Leaf variant="wide" /></div></div>
-        </div>
-        <div className="hero__leaf hero__leaf--d" aria-hidden="true">
-          <div className="hero__leaf-in"><div className="hero__leaf-sway"><Leaf variant="slim" /></div></div>
-        </div>
-
         {/* ── Typography ── */}
-        <h1 className="hero__title" aria-label={restaurant.name}>
-          <Word text="AFRISH" className="hero__word--a" />
-          <Word text="PETALS" className="hero__word--b" />
+        <h1 className="hero__title" aria-label={titleLabel}>
+          <Word text={wordA} className="hero__word--a" />
+          <Word text={wordB} className="hero__word--b" />
         </h1>
 
         {/* ── The plate: circle mask, hairline ring, cycling dishes ── */}
@@ -115,13 +116,10 @@ export default function Hero({ ready }) {
         </div>
 
         {/* Outline copies of both words pass in front of the plate so the type weaves through the dish. */}
-        <Word text="AFRISH" className="hero__word--a-front" />
-        <Word text="PETALS" className="hero__word--b-front" />
+        <Word text={wordA} className="hero__word--a-front" />
+        <Word text={wordB} className="hero__word--b-front" />
 
-        {/* ── Foreground botanicals + petals ── */}
-        <div className="hero__leaf hero__leaf--c" aria-hidden="true">
-          <div className="hero__leaf-in"><div className="hero__leaf-sway"><Leaf variant="fern" /></div></div>
-        </div>
+        {/* ── Foreground petals ── */}
         <span className="hero__petal hero__petal--1" aria-hidden="true"><PetalMark /></span>
         <span className="hero__petal hero__petal--2" aria-hidden="true"><PetalMark /></span>
         <span className="hero__petal hero__petal--3" aria-hidden="true"><PetalMark /></span>

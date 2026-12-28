@@ -36,6 +36,30 @@
 .mp__link:hover svg { transform: translate(2px, -2px); }
 .mp__link.is-popping { animation: mp-pop 0.7s var(--ease-out); }
 
+/* New Year variant — warmer gradient fill with a soft glow so it reads as a special offer. */
+.mp__link--festive {
+  background: linear-gradient(120deg, #f59a45, #e0701f 60%, #c85d14);
+  color: var(--color-deep);
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.75), 0 0 22px -4px rgba(245, 154, 69, 0.55);
+}
+.mp__link--festive:hover,
+.mp__link--festive:focus-visible {
+  background: linear-gradient(120deg, #ffd8a1, #f59a45 60%, #e0701f);
+}
+.mp__link--festive:hover svg { transform: scale(1.12) rotate(8deg); }
+/* A real hop so the New Year booking button clearly bounces for attention. */
+.mp__link--festive.is-popping { animation: mp-bounce 0.85s var(--ease-out); }
+
+@keyframes mp-bounce {
+  0% { transform: translateY(0) scale(1); }
+  25% { transform: translateY(-14px) scale(1.05); }
+  45% { transform: translateY(0) scale(0.99); }
+  62% { transform: translateY(-7px) scale(1.02); }
+  80% { transform: translateY(0) scale(1); }
+  90% { transform: translateY(-3px); }
+  100% { transform: translateY(0); }
+}
+
 .mp__close {
   position: relative; /* the visible circle stays small; the tap target is enlarged via ::before */
   display: grid;

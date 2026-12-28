@@ -9,8 +9,6 @@ const q = (root, sel) => gsap.utils.toArray(sel, root)
  *
  *   .hero__plate      scroll   (yPercent / scale / rotation while scrolling)
  *   .hero__plate-pop  intro    (scale 0.8 → 1, rotation −6° → 0)
- *   .hero__leaf       scroll
- *   .hero__leaf-in    intro    (enter from a different direction each)
  *   .hero__word       scroll   (drift apart)
  *   .ch               intro    (letters rise from their mask)
  */
@@ -35,11 +33,6 @@ export function buildHeroIntro(root) {
       0.8,
     )
     .from(q(root, '.hero__slide.is-active img'), { scale: 1.3, duration: 2.2, ease: 'power2.out' }, 0.8)
-    // Botanicals enter from different directions
-    .from(q(root, '.hero__leaf--a .hero__leaf-in'), { xPercent: 45, yPercent: -30, rotation: 24, opacity: 0, duration: 1.9 }, 1.0)
-    .from(q(root, '.hero__leaf--b .hero__leaf-in'), { xPercent: -50, yPercent: 40, rotation: -22, opacity: 0, duration: 1.9 }, 1.1)
-    .from(q(root, '.hero__leaf--c .hero__leaf-in'), { xPercent: -30, yPercent: 60, rotation: -30, opacity: 0, duration: 1.7 }, 1.25)
-    .from(q(root, '.hero__leaf--d .hero__leaf-in'), { xPercent: 40, yPercent: 50, rotation: 16, opacity: 0, duration: 1.8 }, 1.15)
     .from(q(root, '.hero__petal'), { scale: 0, opacity: 0, duration: 1.2, stagger: 0.1, ease: 'back.out(1.6)' }, 1.5)
     .from(q(root, '.hero__badge'), { opacity: 0, scale: 0.7, rotation: -40, duration: 1.4 }, 1.4)
     // Metadata, then the call to action last
@@ -70,10 +63,6 @@ export function buildHeroScroll(root, { desktop }) {
     .to(q(root, '.hero__word--b, .hero__word--b-front'), { xPercent: 16 * k, yPercent: 8 * k }, 0)
     .to(q(root, '.hero__plate'), { yPercent: -16 * k, scale: 1 + 0.1 * k, rotation: 7 * k }, 0)
     .to(q(root, '.hero__ring'), { rotation: 40 }, 0)
-    .to(q(root, '.hero__leaf--a'), { yPercent: -28 * k, xPercent: 10 * k, rotation: 10 }, 0)
-    .to(q(root, '.hero__leaf--b'), { yPercent: -60 * k, xPercent: -8 * k, rotation: -12 }, 0)
-    .to(q(root, '.hero__leaf--c'), { yPercent: -110 * k, xPercent: 6 * k, rotation: 8 }, 0)
-    .to(q(root, '.hero__leaf--d'), { yPercent: -45 * k, xPercent: -6 * k }, 0)
     .to(q(root, '[data-hero="texture"]'), { yPercent: 12 }, 0)
     .to(q(root, '[data-hero="shift"]'), { opacity: 1 }, 0)
     // Content dissolves in the first half of the scroll; the imagery lingers.

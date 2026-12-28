@@ -129,6 +129,15 @@
   pointer-events: none;
 }
 
+/* Space between words in a masked wordmark (e.g. "HAPPY NEW"). */
+.ch-wrap--space { display: inline-block; width: 0.3em; }
+
+/* New Year wordmark is longer than AFRISH PETALS — scale it so both lines
+   still fill the hero without running off-screen. */
+.hero--festive .hero__word { font-size: calc(var(--word) * 0.58); letter-spacing: -0.025em; }
+.hero--festive .hero__word--a,
+.hero--festive .hero__word--a-front { top: calc(var(--nav-h) + 11svh); }
+
 /* ── The plate ── */
 .hero__plate {
   position: absolute;
@@ -189,52 +198,6 @@
   object-fit: cover;
   will-change: transform;
 }
-
-/* ── Botanicals ── */
-.hero__leaf {
-  position: absolute;
-  pointer-events: none;
-  will-change: transform;
-}
-.hero__leaf-in,
-.hero__leaf-sway {
-  width: 100%;
-  height: 100%;
-}
-.hero__leaf svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-.hero__leaf-sway {
-  transform-origin: 50% 100%;
-  animation: sway 9s ease-in-out infinite alternate;
-}
-.hero__leaf--b .hero__leaf-sway { animation-duration: 12s; animation-delay: -3s; }
-.hero__leaf--c .hero__leaf-sway { animation-duration: 7.5s; animation-delay: -1s; }
-.hero__leaf--d .hero__leaf-sway { animation-duration: 10.5s; animation-delay: -5s; }
-@keyframes sway {
-  from { transform: rotate(-1.6deg); }
-  to { transform: rotate(1.8deg); }
-}
-.hero__leaf--a { z-index: 0; width: 46vw; right: -14vw; top: -11svh; --leaf-b: #1b5946; }
-.hero__leaf--a svg { transform: rotate(196deg); }
-.hero__leaf--b { z-index: 0; width: 54vw; left: -22vw; bottom: -12svh; --leaf-a: #082019; --leaf-b: #123f31; }
-.hero__leaf--b svg { transform: rotate(38deg); }
-.hero__leaf--d { z-index: 0; width: 24vw; left: 34vw; top: -14svh; --leaf-a: #082219; --leaf-b: #144737; }
-.hero__leaf--d svg { transform: rotate(168deg); }
-.hero__leaf--c {
-  z-index: 3;
-  width: 34vw;
-  left: -8vw;
-  bottom: 12svh;
-  --leaf-a: #041410;
-  --leaf-b: #0d3328;
-  --leaf-vein: rgba(224, 112, 31, 0.25);
-  filter: blur(1.6px);
-}
-.hero__leaf--c svg { transform: rotate(58deg); }
 
 .hero__petal {
   position: absolute;
@@ -407,10 +370,6 @@
     left: calc(53% - var(--plate) / 2 - 5.2vw);
     top: calc(51% - 4.6vw);
   }
-  .hero__leaf--a { width: 24vw; right: -3vw; top: -14svh; }
-  .hero__leaf--b { width: 30vw; left: -10vw; bottom: -20svh; }
-  .hero__leaf--d { width: 13vw; left: 45vw; top: -20svh; }
-  .hero__leaf--c { width: 17vw; left: 27vw; bottom: -2svh; }
   .hero__petal--1 { left: 30%; top: 30%; }
   .hero__petal--2 { right: 28%; top: 70%; }
   .hero__petal--3 { right: 20%; top: 24%; }
@@ -538,7 +497,6 @@
 @media (prefers-reduced-motion: reduce) {
   .hero__caption-item { display: none; }
   .hero__caption-item:first-child { display: block; }
-  .hero__leaf-sway,
   .hero__petal { animation: none; }
 }
 

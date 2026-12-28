@@ -33,7 +33,6 @@ const photo = (id, { w, h, alt, pos = 'center' }) => ({
 })
 
 /** Local, self-hosted asset in /public/images. */
-// eslint-disable-next-line no-unused-vars
 const local = (file, { w, h, alt, pos = 'center', widths } = {}) => {
   const base = `/images/${file}`
   const dot = base.lastIndexOf('.')
@@ -55,13 +54,14 @@ const real = (name, kind, { w, h, alt, pos }) => local(`real/${name}.webp`, { w,
 
 export const images = {
   hero: {
-    plate1: photo('1504674900247-0877df9cc836', { w: 1200, h: 1200, alt: 'Seared beef with fresh herbs, chilli and cashews, photographed from above' }),
-    plate2: photo('1559847844-5315695dadae', { w: 1200, h: 1200, alt: 'Rich stew with prawns served over rice in an enamel bowl' }),
-    plate3: photo('1529042410759-befb1204b468', { w: 1200, h: 1200, alt: 'Grilled spiced meatballs on fresh greens' }),
-    plate4: photo('1540189549336-e6e99c3679fe', { w: 1200, h: 1200, alt: 'Garden salad on a dark plate with a citrus garnish' }),
+    plate1: local('real/order-brochettes.webp', { w: 678, h: 452, alt: 'Meat brochettes with peppers and herbs on a slate board', widths: [480] }),
+    plate2: real('order-fish-skewers', 'landscape', { w: 1688, h: 1125, alt: 'Grilled fish skewers with fresh parsley' }),
+    plate3: local('real/order-bbq-wings.webp', { w: 1200, h: 1600, alt: 'BBQ wings with celery and dipping sauce', widths: [480, 800] }),
+    plate4: local('real/order-grilled-chicken.webp', { w: 640, h: 480, alt: 'Grilled chicken breasts with lemon wedges', widths: [480] }),
+    plate5: local('real/order-sliced-meat.webp', { w: 554, h: 554, alt: 'Sliced grilled meat with herbs and garlic', widths: [480] }),
   },
   story: {
-    room: photo('1517248135467-4c7edcad34c4', { w: 1200, h: 1500, alt: 'A warmly lit restaurant dining room with timber and dark tones', pos: '40% 50%' }),
+    room: local('real/story-outside.webp', { w: 1040, h: 1280, alt: 'The outdoor terrace and entrance of Afrish Petals', widths: [480, 800], pos: '50% 50%' }),
     guest: photo('1533777857889-4be7c70b33f7', { w: 1200, h: 1500, alt: 'A guest enjoying a meal in a warmly lit restaurant', pos: '65% 40%' }),
     dish: photo('1555939594-58d7cb561ad1', { w: 1200, h: 900, alt: 'A shared platter of grilled meats, vegetables and sauces' }),
   },

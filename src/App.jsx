@@ -10,6 +10,7 @@ import Navbar from './components/Navbar/Navbar.jsx'
 import Preloader from './components/Preloader/Preloader.jsx'
 import WhatsAppButton from './components/WhatsAppButton/WhatsAppButton.jsx'
 import MenuPopup from './components/MenuPopup/MenuPopup.jsx'
+import FireworksBackground from './components/FireworksBackground/FireworksBackground.jsx'
 
 // Every route is its own chunk: a visitor to /contact never downloads the home
 // page's animation code, and vice-versa.
@@ -92,6 +93,7 @@ export default function App() {
     <LazyMotion features={loadMotionFeatures} strict>
       <AppContext.Provider value={ctx}>
         <a href="#main" className="skip-link">Skip to content</a>
+        <FireworksBackground />
         {preloading && <Preloader onReveal={onReveal} onDone={() => setPreloading(false)} />}
         <Navbar ready={ready} sectionsReady={sectionsReady} />
         <main id="main">
